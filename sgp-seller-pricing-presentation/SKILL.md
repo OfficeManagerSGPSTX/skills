@@ -1,9 +1,11 @@
 ---
 name: "sgp-seller-pricing-presentation"
-description: "Builds a Sea Glass Properties seller pricing presentation: a branded PDF that recommends a list price for a St. Croix listing at any price, with closed comps, competing listings, days on market, selling costs, prep and the agent's own MLS record. Use it whenever a Sea Glass agent wants a pricing recommendation, a price for a seller, a CMA or pricing deck, 'what should we list it at', or a presentation 'like 18 South Grapetree'. Homes at $1M and up get the extra luxury marketing page."
+description: "Builds a Sea Glass Properties seller pricing presentation: a branded PDF that recommends a list price for a St. Croix listing at any price, with closed comps, competing listings, days on market, selling costs, prep and the agent's own MLS record. Use it whenever a Sea Glass agent wants a pricing recommendation, a price for a seller, a CMA or pricing deck, 'what should we list it at', or a presentation 'like 18 South Grapetree'. Homes at $1M and up get the extra luxury marketing page. Version 2.0, November 29, 2026."
 ---
 
 # Sea Glass seller pricing presentation (St. Croix)
+
+**Version 2.0, November 29, 2026.** When you change this skill, raise the version here and in the description, add a line to the change log at the end, and republish.
 
 Use this when any Sea Glass agent (Sanni wrote the rules) wants a list price and likely sale price for a listing, a pricing recommendation to show or send to owners, or says "do it like 18 South Grapetree." The output is a portrait PDF (8.5 x 11) in one of two versions, which differ by one page:
 - **$1M and up:** 9 pages, including page 8, "Where buyers will see your home" (Luxury Portfolio, LeadingRE and the luxury syndication sites), and the Luxury Portfolio logo on the cover and the recommendation page.
@@ -137,3 +139,7 @@ NAR-compliant wording: fees are fully negotiable and not set by law; offering bu
 - Re-check every number in the deck against its source, and the selling-cost arithmetic.
 - Agent rankings: only when verified as in "The presenting agent" below; state source and dates.
 - Send the PDF and summarize in a few lines: what changed, the location findings (flood zone, elevation, view direction), the tier and view class used for comps, anything that still needs confirming, and your honest view on the price.
+
+## Change log
+- **2.0 (November 29, 2026):** Renamed from sgp-seller-pricing-presentation-luxury; one skill for every price, with the marketing page at $1M and up. Template, logos, map and artwork rebuilt from the approved 18 South Grapetree deck and bundled, with fonts. Works for any agent (roster, Drive photo, MLS record). Asks for the listing commission and property photos before building. Deed check on the USVI Recorder of Deeds (guest login) before comps. Network page: 13 offices, "$1B+ VI sales since 2007" verified from the MLS. Single-file fallback when no browser can render.
+- **1.0 (November 2026):** Sanni's original luxury pricing skill (instructions only; its template and assets lived outside the skill).
