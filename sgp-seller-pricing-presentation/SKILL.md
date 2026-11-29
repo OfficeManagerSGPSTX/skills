@@ -1,26 +1,34 @@
 ---
-name: "sgp-seller-pricing-presentation-luxury"
-description: "Builds a Sea Glass Properties seller pricing presentation PDF for a St. Croix listing at any price, from the approved 18 South Grapetree template: comps, cumulative days, price range, costs, prep, and (at $1M and up) the luxury marketing page."
+name: "sgp-seller-pricing-presentation"
+description: "Builds a Sea Glass Properties seller pricing presentation: a branded PDF that recommends a list price for a St. Croix listing at any price, with closed comps, competing listings, days on market, selling costs, prep and the agent's own MLS record. Use it whenever a Sea Glass agent wants a pricing recommendation, a price for a seller, a CMA or pricing deck, 'what should we list it at', or a presentation 'like 18 South Grapetree'. Homes at $1M and up get the extra luxury marketing page."
 ---
 
-# Sea Glass seller pricing presentation (St. Croix luxury)
+# Sea Glass seller pricing presentation (St. Croix)
 
 Use this when any Sea Glass agent (Sanni wrote the rules) wants a list price and likely sale price for a listing, a pricing recommendation to show or send to owners, or says "do it like 18 South Grapetree." The output is a portrait PDF (8.5 x 11) in one of two versions, which differ by one page:
 - **$1M and up:** 9 pages, including page 8, "Where buyers will see your home" (Luxury Portfolio, LeadingRE and the luxury syndication sites), and the Luxury Portfolio logo on the cover and the recommendation page.
 - **Under $1M:** 8 pages. Delete page 8, both Luxury Portfolio logos, and "Luxury Portfolio and" in the network page's opening paragraph (it then reads "and through LeadingRE worldwide"); everything else is the same.
 The version follows the recommended list price (the top of a range). If a range straddles $1M, ask the agent which version. Dropping Preparing for market removes one more page. The agent sends it. Never send it yourself.
 
+## What each agent needs before using this skill
+The skill runs in the agent's own Claude account, so these must be in place for each agent (the office sets them up once):
+- **Connectors:** Flexmls (comps, competition and the agent's own sales), Google Sheets (the team roster) and Google Drive (agent photos and listing photos).
+- **Access:** view access to the SGP team roster sheet and the SGP agent photo folder (IDs under "The presenting agent").
+- **Code execution** turned on, so Claude can build and render the deck.
+If a connector or access is missing, say exactly which one in plain words and stop; don't build a deck with gaps filled in by guesswork.
+
 ## Always use the approved template
 Sanni wants every pricing presentation to look exactly like the 18 South Grapetree Bay deck (Nov 2026). Do not redesign it.
 - **Template (bundled with this skill):** `template/head.html` (styles), `template/body.html` (pages 1 to 7: cover, the home, two closed-sales pages, competition, recommendation, preparing for market) and `template/tail.html` (marketing and network pages). Rebuilt from the approved 18 South Grapetree Bay deck; page 4 uses the sale price vs. first asking price chart from the 162 Anna's Hope deck. The example content in it is real and approved: use it as the model for voice and detail, then replace every word, number and photo.
 - **Area pricing guide:** `claude/st-croix-area-pricing-guide.md` in the Listing writer Claude project (price tiers by area, view premium, elevation, flood zones, amenities by area). Read it before choosing comps when this session can open that project, and refresh it when it is more than six months old. When it can't be opened, use the tier and view rules under "Location tiers and view" below, which are enough to choose comps; say in chat that the full guide was not available.
 - **Assets (bundled):** `assets/img/` holds the Sea Glass St. Croix logos (color and white), Luxury Portfolio (white and color), LeadingRE (white), `office-map.svg` (every Sea Glass office, built by `scripts/make-map.js`), `coverage.jpg` (syndication collage), `devices.png`, `water.jpg` (dark page background) and `agent-sanni-craft.jpg`. `assets/example/` holds the 18 South Grapetree example photos so the untouched template renders. All recovered from the approved deck.
-- **Fonts:** Playfair Display and Montserrat load from Google Fonts. Offline, put the .ttf files in a `fonts/` folder next to `deck.html` (names in `head.html`). `render.py` warns when either font did not load; do not deliver a deck rendered in fallback fonts.
+- **Fonts (bundled):** Playfair Display and Montserrat are in `assets/fonts/` (SIL Open Font License, licence files alongside) and load from a `fonts/` folder next to `deck.html`, so no internet is needed. `render.py` warns when either font did not load; do not deliver a deck rendered in fallback fonts.
 - Do not substitute other fonts, logos or layouts.
 - Change only the content: text, numbers and the property photos (`img/cover-house.jpg`, `img/s1-s6.jpg` for sold comps, `img/a1-a6.jpg` for active competition). Keep classes, sizes, colors, spacing and page order.
-- **Build:** make a fresh working folder with an `img/` folder. Copy `assets/img/*` into it, add the listing's photos as `img/cover-house.jpg`, `img/s1.jpg` to `s6.jpg` and `img/a1.jpg` to `a6.jpg`, and the presenting agent's photo as `img/agent.jpg`. Copy the three template files in, edit `body.html` (and the agent block and footer address in `tail.html`), then `cat head.html body.html tail.html > deck.html`. Each page and the format of each field are commented in the template.
+- **Build:** make a fresh working folder with an `img/` folder. Copy `assets/img/*` into `img/` and `assets/fonts/*` into a `fonts/` folder, add the listing's photos as `img/cover-house.jpg`, `img/s1.jpg` to `s6.jpg` and `img/a1.jpg` to `a6.jpg`, and the presenting agent's photo as `img/agent.jpg`. Copy the three template files in, edit `body.html` (and the agent block and footer address in `tail.html`), then `cat head.html body.html tail.html > deck.html`. Each page and the format of each field are commented in the template.
 - Property photos: the subject's photos come from the agent (Step 1) or their Drive folder through the Drive connector. Comp and competitor photos come from Flexmls: `ListingsListPhotos` lists them, and `ListingsShowPhoto` saves the chosen one to a file you can copy into `img/`. The `Uri800` links are often blocked from cloud sessions, so don't rely on downloading them directly.
-- Render with `python3 scripts/render.py deck.html out.pdf --png pages/` (Playwright with Chromium, 8.5in x 11in, backgrounds on; `--png` writes one image per page for the check in Step 6). It lists any missing image. If Chromium is not where Playwright expects it, set `CHROMIUM_PATH`.
+- Render with `python3 scripts/render.py deck.html out.pdf --png pages/` (Playwright with Chromium, 8.5in x 11in, backgrounds on; `--png` writes one image per page for the check in Step 6). It lists any missing image. If Chromium is not where Playwright expects it, set `CHROMIUM_PATH`; if it isn't installed, try `pip install playwright` then `playwright install chromium`.
+- **When no browser can run where you are:** run `python3 scripts/standalone.py deck.html "<Address> - Pricing Recommendation.html"`. It packs the photos, logos and fonts into one HTML file (standard library only). Give the agent that file with these steps: open it in Chrome, Print, Destination "Save as PDF", Margins "None", Background graphics on, Save. The pages are already letter size. Say plainly that you could not render the PDF yourself, and that you have not been able to check the pages by eye.
 - The finished PDF is usually over the Drive connector's upload limit; send it in chat and tell the agent to file it.
 
 ## Hard rules
@@ -30,7 +38,7 @@ Sanni wants every pricing presentation to look exactly like the 18 South Grapetr
 - Fair housing word list applies ("quiet," not "safe"; never "exclusive neighborhood").
 - Never put owner names or client details in memory files.
 - Start chat replies with the requesting agent's first name on its own line. Push back with your own take when the data says something different.
-- When Sanni or the office gives a new rule, write it into this SKILL.md the same turn (the source lives in the Sea Glass skills repo, `sgp-seller-pricing-presentation-luxury/`) and tell the user the skill needs republishing in Customize. Also update project memory or an instructions doc when this session can reach them. One-off changes ("just for this one") stay out of the rules.
+- When Sanni or the office gives a new rule, write it into this SKILL.md the same turn (the source lives in the Sea Glass skills repo, `sgp-seller-pricing-presentation/`) and tell the user the skill needs republishing in Customize. Also update project memory or an instructions doc when this session can reach them. One-off changes ("just for this one") stay out of the rules.
 
 ## The presenting agent (page 9 and the cover)
 Every agent can use this deck, so nothing about the agent is written in by hand or kept in a saved copy. Look it up each time:

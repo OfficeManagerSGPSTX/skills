@@ -50,7 +50,7 @@ def main() -> int:
         missing = page.evaluate(
             """() => {
                 const bad = [];
-                for (const img of document.images) if (!img.complete || img.naturalWidth === 0) bad.push(img.getAttribute('src'));
+                for (const img of document.images) if (!img.complete || img.naturalWidth === 0) bad.push((img.getAttribute('src') || '').slice(0, 80));
                 for (const el of document.querySelectorAll('[style*="background-image"], .collage, .map, .bg')) {
                     const m = getComputedStyle(el).backgroundImage.match(/url\\("?(.*?)"?\\)/);
                     if (m) bad.push('bg:' + m[1]);
@@ -61,6 +61,8 @@ def main() -> int:
         broken = [m for m in missing if not m.startswith("bg:")]
         bg_files = [m[3:] for m in missing if m.startswith("bg:")]
         for url in bg_files:
+            if url.startswith("data:"):
+                continue
             path = Path(url.replace("file://", "")) if url.startswith("file://") else deck.parent / url
             if not path.exists():
                 broken.append(url)
